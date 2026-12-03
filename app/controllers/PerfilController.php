@@ -45,27 +45,27 @@ final class PerfilController
         verifyCsrf();
         $upload = $_FILES['foto'] ?? null;
         if (!is_array($upload) || ($upload['error'] ?? UPLOAD_ERR_NO_FILE) !== UPLOAD_ERR_OK) {
-            flash('Selecione uma imagem JPEG, PNG ou WebP de até 3 MB.'); go('perfil');
+            flash('Selecione uma imagem JPEG, PNG ou WebP de até 3 MB.'); go('perfil-editar');
         }
         $size = $upload['size'] ?? null;
         $temp = $upload['tmp_name'] ?? null;
         if (!is_int($size) || $size < 1 || $size > 3 * 1024 * 1024 || !is_string($temp) || !is_uploaded_file($temp)) {
-            flash('Imagem inválida ou acima do limite de 3 MB.'); go('perfil');
+            flash('Imagem inválida ou acima do limite de 3 MB.'); go('perfil-editar');
         }
         if (!extension_loaded('gd') || !function_exists('imagecreatetruecolor')) {
-            flash('Habilite a extensão GD do PHP no Laragon para enviar fotos.'); go('perfil');
+            flash('Habilite a extensão GD do PHP no Laragon para enviar fotos.'); go('perfil-editar');
         }
         $info = @getimagesize($temp);
         if (!$info || !isset($info[0], $info[1], $info['mime']) || $info[0] < 1 || $info[1] < 1 || $info[0] * $info[1] > 16000000) {
-            flash('A imagem possui dimensões inválidas ou muito grandes.'); go('perfil');
+            flash('A imagem possui dimensões inválidas ou muito grandes.'); go('perfil-editar');
         }
         $mime = (new finfo(FILEINFO_MIME_TYPE))->file($temp);
         $types = ['image/jpeg' => 'imagecreatefromjpeg', 'image/png' => 'imagecreatefrompng', 'image/webp' => 'imagecreatefromwebp'];
         if ($mime !== $info['mime'] || !isset($types[$mime]) || !function_exists($types[$mime])) {
-            flash('Formato não aceito. Use JPEG, PNG ou WebP.'); go('perfil');
+            flash('Formato não aceito. Use JPEG, PNG ou WebP.'); go('perfil-editar');
         }
         $source = @$types[$mime]($temp);
-        if ($source === false) { flash('Não foi possível ler a imagem.'); go('perfil'); }
+        if ($source === false) { flash('Não foi possível ler a imagem.'); go('perfil-editar'); }
         $width = (int) $info[0]; $height = (int) $info[1];
         // Mantém o arquivo final SEMPRE quadrado (512 x 512).
         // O editor no navegador já envia o enquadramento; este recorte central é
@@ -78,13 +78,13 @@ final class PerfilController
         imagedestroy($source);
         $dir = profileImageDirectory();
         if (!is_dir($dir) && !@mkdir($dir, 0700, true) && !is_dir($dir)) {
-            imagedestroy($target); flash('Não foi possível criar a pasta de fotos.'); go('perfil');
+            imagedestroy($target); flash('Não foi possível criar a pasta de fotos.'); go('perfil-editar');
         }
         $filename = 'avatar_' . bin2hex(random_bytes(16)) . '.jpg';
         $path = $dir . '/' . $filename;
         $ok = imagejpeg($target, $path, 85);
         imagedestroy($target);
-        if (!$ok) { flash('Não foi possível salvar a foto.'); go('perfil'); }
+        if (!$ok) { flash('Não foi possível salvar a foto.'); go('perfil-editar'); }
         @chmod($path, 0600);
         try {
             $pdo = db();
@@ -100,7 +100,7 @@ final class PerfilController
             @unlink($path);
             throw $ex;
         }
-        flash('Foto de perfil atualizada.'); go('perfil');
+        flash('Foto de perfil atualizada.'); go('perfil-editar');
     }
 
     public function removePhoto(): void
@@ -120,7 +120,7 @@ final class PerfilController
         }
         $old = profileImageName($account['foto_perfil'] ?? null);
         if ($old) @unlink(profileImageDirectory() . '/' . $old);
-        flash('Foto de perfil removida.'); go('perfil');
+        flash('Foto de perfil removida.'); go('perfil-editar');
     }
 
     public function edit(): void
@@ -151,6 +151,7 @@ final class PerfilController
                 }
             }
         }
+        $notice = takeFlash();
         require dirname(__DIR__) . '/views/perfil/editar.php';
     }
 

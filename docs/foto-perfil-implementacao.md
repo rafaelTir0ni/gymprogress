@@ -9,7 +9,7 @@ Execute **uma vez** `database/migrations/20261116_add_profile_photo.sql` pelo ph
 ## Implementação
 
 - Cabeçalho do Dashboard: substitui botão Sair por avatar que abre Perfil. Logout permanece no Perfil.
-- Página Perfil: selecionar, trocar ou remover foto; sem imagem, mostra inicial do nome.
+- Em **Perfil → Editar perfil**, é possível adicionar, trocar ou remover a foto. Sem imagem, o avatar mostra a inicial do nome. A foto e os dados da conta são salvos em formulários separados.
 - `app/helpers/profile_image.php`: gera markup e restringe formato de arquivo interno.
 - Foto em `storage/profile-images/`, fora de `public`, excluída do Git. Rota `perfil-foto` exige autenticação e entrega apenas a imagem do usuário logado.
 - Upload apenas via POST, CSRF, até 3 MB, MIME e dimensões conferidos; reprocessa com extensão GD para JPEG com até 512 px de lado maior. Necessária extensão PHP GD habilitada.
@@ -21,7 +21,7 @@ Execute **uma vez** `database/migrations/20261116_add_profile_photo.sql` pelo ph
 1. Importar migração no banco `gymprogress_teste` e confirmar coluna `foto_perfil`.
 2. Abrir Dashboard e verificar avatar inicial no lugar do botão Sair.
 3. Clicar no avatar e confirmar abertura de Perfil.
-4. Enviar foto PNG, JPEG e/ou WebP válida; conferir prévia no Perfil e cabeçalho.
+4. Abrir **Perfil → Editar perfil**, selecionar uma foto válida e aplicar o recorte. Conferir o aviso e a foto atualizada na tela de edição, no Perfil e no cabeçalho.
 5. Substituir a foto, recarregar o Dashboard, confirmar atualização.
 6. Remover foto e verificar retorno à inicial.
 7. Tentar enviar arquivo não-imagem ou maior que 3 MB e conferir bloqueio.

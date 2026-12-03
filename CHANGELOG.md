@@ -2,6 +2,11 @@
 
 Este histórico usa marcos reais **documentados**; não recria versões retroativas nem pressupõe tags ou releases publicados no GitHub.
 
+## [Não lançado]
+
+### Alterado
+- Movido o gerenciamento da foto para **Editar perfil**, com prévia do avatar e retorno à tela de edição após salvar ou remover a imagem.
+
 ## [0.1.0-alpha.2] — 2026-11-24
 
 ### Alterado
