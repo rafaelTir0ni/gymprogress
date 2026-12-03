@@ -44,10 +44,10 @@ O aplicativo utiliza um servidor PHP/MySQL no computador. O PWA é instalável, 
 | Biblioteca | Exercícios gerais e pessoais, filtros, cadastro, edição, arquivamento e bloqueio de equivalentes | Testes manuais aprovados |
 | Treinar | Iniciar/retomar, registrar séries e cargas, conclusão flexível, duração e descarte | Testes manuais aprovados |
 | Histórico | Lista, filtros, detalhes, correções auditadas e atualização dos dados consultados nos gráficos | Testes manuais aprovados |
-| Dashboard | Frequência semanal/mensal, último treino, sessão ativa e avisos de conquista | Funcionalidade aprovada; visual em refinamento |
+| Dashboard | Frequência semanal/mensal, último treino, sessão ativa e avisos de conquista | Funcionalidade aprovada. Visual Minimal Premium B aplicado na `alpha.2` |
 | Perfil | Dados da conta, senha, fuso horário e navegação privada | Testes manuais aprovados |
-| **Foto de perfil** | Upload, substituição, remoção, imagem privada, avatar padrão, recorte 512 × 512, zoom e arraste | Testes manuais aprovados; **aditivo RN/CT/RF/RNF proposto** |
-| Metas e Conquistas | Metas de carga/frequência/sessões, prazos, recordes, recálculo e notificações | Testes manuais aprovados; **RF/RNF adicionais pendentes** |
+| **Foto de perfil** | Upload, substituição, remoção, imagem privada, avatar padrão, recorte 512 × 512, zoom e arraste | Testes manuais aprovados. Aditivos de RN, CT, RF e RNF homologados em 18/11/2026 |
+| Metas e Conquistas | Metas de carga/frequência/sessões, prazos, recordes, recálculo e notificações | Testes manuais aprovados. RF e RNF complementares homologados em 18/11/2026 |
 | PWA | Manifesto, ícones, Service Worker, cache estático e instalação no Android | Testes manuais aprovados; uso offline pleno não disponível |
 
 **Importante:** implementado e testado manualmente não significa auditado ou pronto para lançamento público. Os dados financeiros/biométricos não fazem parte do escopo descrito aqui.
@@ -146,7 +146,7 @@ O índice navegável de todos os documentos fica em [`docs/README.md`](docs/READ
 - **RF-04:** recuperação/redefinição de senha por e-mail não implementada; adiada por se tratar de uso pessoal.
 - **PWA:** sem registro de treinos offline ou sincronização de pendências.
 - **Qualidade:** testes automatizados de fluxos críticos, revisão de segurança, backup/restauração e mensuração objetiva do desempenho (meta de 3 segundos) ainda incompletos.
-- **Visual:** refinamento estético e de usabilidade ainda em andamento.
+- **Visual:** o estilo Minimal Premium B e a navbar padronizada foram aplicados na `alpha.2`. A validação responsiva e os ajustes de usabilidade no celular seguem no roadmap da `alpha.3`.
 
 ---
 

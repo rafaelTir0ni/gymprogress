@@ -35,7 +35,7 @@ Os resultados são testes manuais relatados pelo usuário, **não** uma certific
 
 ## Pendências reais
 
-1. Refinamento visual completo e testes responsivos adicionais.
+1. Validar no celular o estilo Minimal Premium B e a navbar padronizada da `alpha.2`, com ajustes de interação, acessibilidade e responsividade previstos para a `alpha.3`.
 2. Recuperação de senha por e-mail (adiada para o aplicativo pessoal).
 3. Testes automatizados dos fluxos críticos, testes de segurança e medições de desempenho.
 4. Plano testado de backup/restauração de banco e imagens privadas.

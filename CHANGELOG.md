@@ -37,6 +37,6 @@ Este histórico usa marcos reais **documentados**; não recria versões retroati
 - Sincronização offline de treinos não implementada.
 - Aditivos de Metas e Foto de Perfil homologados documentalmente em 18/11/2026 (registrado em 0.1.0-alpha.2).
 - Testes automatizados de fluxos críticos, revisão de segurança, backup/restauração e medições de desempenho pendentes.
-- Refinamento visual das demais telas ainda em andamento.
+- O refinamento visual das demais telas estava em andamento nesta etapa. A `alpha.2` registra a aplicação do estilo Minimal Premium B e da navbar compartilhada.
 
 > **Nota:** funcionalidades acima foram implementadas ao longo de diversos commits anteriores à adoção formal de versões. Esta seção é a linha de base documentada, não a data de cada implementação.
